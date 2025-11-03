@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu BMC - Modelo de Negócio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2.2em;
+      color: #00adb5;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .bmc-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 200px);
+      gap: 15px;
+      width: 100%;
+      max-width: 1000px;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .bmc-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 20px;
+      transition: 0.4s;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    .bmc-item:hover {
+      background: rgba(0, 173, 181, 0.2);
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(0, 173, 181, 0.6);
+    }
+
+    .bmc-item h2 {
+      font-size: 1.2em;
+      color: #00adb5;
+      margin-bottom: 10px;
+    }
+
+    .bmc-item p {
+      font-size: 0.95em;
+      line-height: 1.4em;
+      color: #eee;
+    }
+
+    /* Animações */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 768px) {
+      .bmc-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .bmc-item {
+        min-height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Meu BMC Criativo</h1>
+
+  <div class="bmc-container">
+    <div class="bmc-item"><h2>Proposta de Valor</h2><p>Oferecer uma experiência digital intuitiva, moderna e personalizada para o usuário.</p></div>
+    <div class="bmc-item"><h2>Segmento de Clientes</h2><p>Usuários que buscam soluções digitais criativas e fáceis de usar.</p></div>
+    <div class="bmc-item"><h2>Canais</h2><p>Website, redes sociais e aplicativo mobile.</p></div>
+    <div class="bmc-item"><h2>Relacionamento com Clientes</h2><p>Atendimento humanizado e suporte rápido via chat e redes sociais.</p></div>
+    <div class="bmc-item"><h2>Fontes de Receita</h2><p>Assinaturas premium, publicidade e parcerias.</p></div>
+    <div class="bmc-item"><h2>Recursos-Chave</h2><p>Equipe criativa, tecnologia de ponta e identidade visual forte.</p></div>
+    <div class="bmc-item"><h2>Atividades-Chave</h2><p>Design, desenvolvimento, marketing digital e inovação.</p></div>
+    <div class="bmc-item"><h2>Parcerias Principais</h2><p>Agências de marketing, desenvolvedores e influenciadores.</p></div>
+    <div class="bmc-item"><h2>Estrutura de Custos</h2><p>Desenvolvimento, manutenção, marketing e suporte técnico.</p></div>
+  </div>
+
+  <script>
+    // Efeito de entrada em sequência
+    const items = document.querySelectorAll('.bmc-item');
+    items.forEach((item, index) => {
+      setTimeout(() => {
+        item.style.opacity = '1';
+        item.style.transform = 'scale(1)';
+        item.style.animation = 'pop 0.5s ease';
+      }, index * 150);
+    });
+
+    // Efeito ao clicar — muda a cor temporariamente
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        item.style.background = 'rgba(0, 255, 200, 0.3)';
+        setTimeout(() => item.style.background = 'rgba(255, 255, 255, 0.08)', 400);
+      });
+    });
+  </script>
+</body>
+</html>
